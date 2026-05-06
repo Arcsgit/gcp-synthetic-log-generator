@@ -1,0 +1,44 @@
+# ── Python ───────────────────────────────────────────────────
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/.venv/
+**/venv/
+**/.env
+**/.env.*
+!**/.env.example
+
+# ── Rust ─────────────────────────────────────────────────────
+services/conversion-service/target/
+
+# ── Output / data ─────────────────────────────────────────────
+**/output/
+**/logs/
+**/*.json.gz
+**/*.parquet
+**/*.csv
+
+# ── Git / IDE ─────────────────────────────────────────────────
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+**/*.swp
+**/*.swo
+
+# ── Docker ────────────────────────────────────────────────────
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# ── Docs / misc ───────────────────────────────────────────────
+README.md
+docs/
+*.md

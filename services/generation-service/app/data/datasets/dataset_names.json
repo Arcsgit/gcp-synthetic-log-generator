@@ -1,0 +1,72 @@
+{
+  "analytics": [
+    "web_analytics",
+    "app_analytics",
+    "user_behavior",
+    "marketing_analytics",
+    "product_analytics",
+    "customer_analytics",
+    "engagement_metrics",
+    "conversion_tracking"
+  ],
+  "transactions": [
+    "orders",
+    "payments",
+    "invoices",
+    "subscriptions",
+    "billing",
+    "revenue",
+    "refunds",
+    "transactions"
+  ],
+  "logs": [
+    "audit_logs",
+    "application_logs",
+    "system_logs",
+    "access_logs",
+    "error_logs",
+    "security_logs",
+    "api_logs",
+    "event_logs"
+  ],
+  "ml": [
+    "ml_training_data",
+    "ml_features",
+    "ml_predictions",
+    "ml_models",
+    "feature_store",
+    "model_registry",
+    "training_datasets",
+    "inference_results"
+  ],
+  "warehouse": [
+    "dwh_staging",
+    "dwh_curated",
+    "dwh_aggregated",
+    "data_warehouse",
+    "staging",
+    "prod",
+    "marts",
+    "dimensions"
+  ],
+  "raw": [
+    "raw_data",
+    "raw_events",
+    "ingestion",
+    "landing_zone",
+    "bronze",
+    "source_data",
+    "external_data",
+    "third_party_data"
+  ],
+  "reporting": [
+    "reports",
+    "dashboards",
+    "kpi_metrics",
+    "executive_reports",
+    "operational_reports",
+    "financial_reports",
+    "sales_reports",
+    "marketing_reports"
+  ]
+}

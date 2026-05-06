@@ -1,0 +1,1031 @@
+{
+  "info": {
+    "name": "GCP Synthetic Log Generator",
+    "description": "Complete API test suite for GCP Synthetic Log Generation System.\nCovers all endpoints: Single-Service Generation, Multi-Service Scenarios, Log Replay, and Utility endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/health",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Services Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/health",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supported Services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/services",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "services"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Service Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/services/BIGQUERY",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "services",
+                "BIGQUERY"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "BigQuery",
+      "item": [
+        {
+          "name": "Modern Mode (totalLogs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"BIGQUERY\",\n  \"logs_per_type\": 100,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"output_file_name\": \"bq_modern_test.json\",\n  \"seed\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Legacy Mode (logsPerType)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"BIGQUERY\",\n  \"logs_per_type\": 10,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"enable_query_jobs\": true,\n  \"enable_load_jobs\": true,\n  \"enable_extract_jobs\": true,\n  \"enable_table_reads\": true,\n  \"enable_table_changes\": true,\n  \"enable_dataset_operations\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"BIGQUERY\",\n  \"total_logs\": 50,\n  \"event_types\": [\"QUERY_JOB\"],\n  \"error_rate\": 0.10,\n  \"warning_rate\": 0.05,\n  \"timestamp_pattern\": \"BURST_LOAD\",\n  \"time_range_minutes\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dataproc",
+      "item": [
+        {
+          "name": "Modern Mode (totalLogs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"DATAPROC\",\n  \"total_logs\": 100,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 120,\n  \"output_filename\": \"dataproc_modern_test.json\",\n  \"seed\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Legacy Mode (logsPerType)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"DATAPROC\",\n  \"logs_per_type\": 10,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"enable_job_events\": true,\n  \"enable_cluster_events\": true,\n  \"enable_spark_events\": true,\n  \"enable_yarn_events\": true,\n  \"enable_hdfs_events\": true,\n  \"enable_autoscaler_events\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Events Types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"DATAPROC\",\n  \"total_logs\": 30,\n  \"event_types\": [\"CLUSTER_CREATE\", \"CLUSTER_DELETE\", \"CLUSTER_UPDATE\"],\n  \"error_rate\": 0.05,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 240\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cloud Functions",
+      "item": [
+        {
+          "name": "All Event types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"CLOUD_FUNCTIONS\",\n  \"total_logs\": 100,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"output_filename\": \"cf_all_events.json\",\n  \"seed\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cloud Storage",
+      "item": [
+        {
+          "name": "All Event types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"CLOUD_STORAGE\",\n  \"total_logs\": 100,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"output_filename\": \"gcs_all_events.json\",\n  \"seed\": 77\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PubSub",
+      "item": [
+        {
+          "name": "All Event types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"PUBSUB\",\n  \"total_logs\": 100,\n  \"error_rate\": 0.03,\n  \"warning_rate\": 0.07,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"output_filename\": \"pubsub_all_events.json\",\n  \"seed\": 55\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Networking",
+      "item": [
+        {
+          "name": "All Event types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"NETWORKING\",\n  \"total_logs\": 100,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"output_filename\": \"networking_all_events.json\",\n  \"seed\": 33\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Log Replay",
+      "item": [
+        {
+          "name": "Replay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inputFile\": \"{{output_file}}\",\n  \"outputFile\": \"replayed_2x.json\",\n  \"speedMultiplier\": 2.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/replay",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "replay"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Multi-Service",
+      "item": [
+        {
+          "name": "Scenario Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/info",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scenario Examples",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/examples",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "examples"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Plan - Fintech",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"We are a fintech company processing real-time payments across APAC. Users submit payment requests which are validated by Cloud Functions, recorded in BigQuery, and confirmation messages published to PubSub.\",\n  \"target_log_count\": 5000,\n  \"duration_minutes\": 60,\n  \"enabled_services\": [\"PUBSUB\", \"CLOUDFUNCTIONS\", \"BIGQUERY\"],\n  \"error_rate\": 0.03,\n  \"warning_rate\": 0.07,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"llm_provider\": \"openrouter\",\n  \"llm_model\": \"openrouter/elephant-alpha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/plan",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Plan — IoT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"IoT sensors publish telemetry to PubSub every 5 seconds. Cloud Functions validate and enrich the data. Valid records are loaded into BigQuery for real-time analytics. Raw data is archived to Cloud Storage.\",\n  \"target_log_count\": 10000,\n  \"duration_minutes\": 120,\n  \"enabled_services\": [\"PUBSUB\", \"CLOUDFUNCTIONS\", \"BIGQUERY\", \"CLOUDSTORAGE\"],\n  \"error_rate\": 0.02,\n  \"timestamp_pattern\": \"STEADY_STREAM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/plan",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate - Iot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"scenario_id\": \"iot-telemetry-pipeline-001\",\n    \"name\": \"IoT Telemetry Ingestion Pipeline\",\n    \"description\": \"IoT sensors publish telemetry to PubSub, Cloud Functions validate/enrich, BigQuery loads analytics, Cloud Storage archives raw data.\",\n    \"steps\": [\n      {\n        \"step_id\": \"pubsub-telemetry-ingest\",\n        \"service_type\": \"PUBSUB\",\n        \"event_type\": \"MESSAGEPUBLISH\",\n        \"log_count\": 4000,\n        \"depends_on\": [],\n        \"correlation_keys\": {\n          \"trace_id\": \"generated\",\n          \"order_id\": \"generated\",\n          \"user_id\": \"generated\"\n        },\n        \"error_rate\": 0.02,\n        \"warning_rate\": 0.1,\n        \"delay_from_previous_ms\": 0,\n        \"metadata\": {}\n      },\n      {\n        \"step_id\": \"cloudfunctions-validate-enrich\",\n        \"service_type\": \"PUBSUB\",\n        \"event_type\": \"MESSAGEPUBLISH\",\n        \"log_count\": 3500,\n        \"depends_on\": [\n          \"pubsub-telemetry-ingest\"\n        ],\n        \"correlation_keys\": {\n          \"trace_id\": \"inherited\",\n          \"order_id\": \"inherited\",\n          \"user_id\": \"inherited\"\n        },\n        \"error_rate\": 0.02,\n        \"warning_rate\": 0.1,\n        \"delay_from_previous_ms\": 120,\n        \"metadata\": {}\n      },\n      {\n        \"step_id\": \"bigquery-load-analytics\",\n        \"service_type\": \"BIGQUERY\",\n        \"event_type\": \"LOADJOB\",\n        \"log_count\": 2000,\n        \"depends_on\": [\n          \"cloudfunctions-validate-enrich\"\n        ],\n        \"correlation_keys\": {\n          \"trace_id\": \"inherited\",\n          \"order_id\": \"inherited\",\n          \"user_id\": \"inherited\"\n        },\n        \"error_rate\": 0.02,\n        \"warning_rate\": 0.1,\n        \"delay_from_previous_ms\": 100,\n        \"metadata\": {}\n      },\n      {\n        \"step_id\": \"cloudstorage-archive-raw\",\n        \"service_type\": \"PUBSUB\",\n        \"event_type\": \"MESSAGEPUBLISH\",\n        \"log_count\": 500,\n        \"depends_on\": [\n          \"pubsub-telemetry-ingest\"\n        ],\n        \"correlation_keys\": {\n          \"trace_id\": \"inherited\",\n          \"order_id\": \"inherited\",\n          \"user_id\": \"inherited\"\n        },\n        \"error_rate\": 0.02,\n        \"warning_rate\": 0.1,\n        \"delay_from_previous_ms\": 80,\n        \"metadata\": {}\n      }\n    ],\n    \"global_settings\": {\n      \"project_id\": \"iot-telemetry-prod\",\n      \"region\": \"us-central1\"\n    },\n    \"time_range_minutes\": 120,\n    \"timestamp_pattern\": \"STEADY_STREAM\",\n    \"log_quality\": \"enhanced\",\n    \"service_versions\": {\n      \"BIGQUERY\": \"v2\",\n      \"DATAPROC\": \"v2\"\n    }\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate - Manual",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"scenario_id\": \"payment-processing-001\",\n    \"name\": \"Real-time Payment Processing\",\n    \"description\": \"Real-time payment processing for fintech company. Users submit payment requests via mobile app. Requests published to Pub/Sub, Cloud Functions validate and authorize payments, approved transactions recorded in BigQuery for compliance. End of day settlement batches exported to Cloud Storage for bank reconciliation.\",\n    \"steps\": [\n      {\n        \"step_id\": \"bigquery-load-transactions\",\n        \"service_type\": \"BIGQUERY\",\n        \"event_type\": \"LOADJOB\",\n        \"log_count\": 6000,\n        \"depends_on\": [],\n        \"correlation_keys\": {\n          \"order_id\": \"generated\",\n          \"trace_id\": \"inherited\",\n          \"user_id\": \"generated\"\n        },\n        \"error_rate\": 0.04,\n        \"warning_rate\": 0.09,\n        \"delay_from_previous_ms\": 0,\n        \"metadata\": {}\n      },\n      {\n        \"step_id\": \"bigquery-query-compliance\",\n        \"service_type\": \"BIGQUERY\",\n        \"event_type\": \"QUERYJOB\",\n        \"log_count\": 3000,\n        \"depends_on\": [\n          \"bigquery-load-transactions\"\n        ],\n        \"correlation_keys\": {\n          \"order_id\": \"inherited\",\n          \"trace_id\": \"inherited\",\n          \"user_id\": \"inherited\"\n        },\n        \"error_rate\": 0.04,\n        \"warning_rate\": 0.09,\n        \"delay_from_previous_ms\": 500,\n        \"metadata\": {}\n      },\n      {\n        \"step_id\": \"dataproc-batch-settlement\",\n        \"service_type\": \"DATAPROC\",\n        \"event_type\": \"SPARKAPPLICATION\",\n        \"log_count\": 3000,\n        \"depends_on\": [\n          \"bigquery-query-compliance\"\n        ],\n        \"correlation_keys\": {\n          \"order_id\": \"inherited\",\n          \"trace_id\": \"inherited\",\n          \"user_id\": \"inherited\"\n        },\n        \"error_rate\": 0.04,\n        \"warning_rate\": 0.09,\n        \"delay_from_previous_ms\": 300,\n        \"metadata\": {}\n      }\n    ],\n    \"global_settings\": {\n      \"project_id\": \"my-project\",\n      \"region\": \"us-central1\"\n    },\n    \"time_range_minutes\": 90,\n    \"timestamp_pattern\": \"BUSINESS_HOURS\",\n    \"log_quality\": \"enhanced\",\n    \"service_versions\": {\n      \"BIGQUERY\": \"v2\",\n      \"DATAPROC\": \"v2\"\n    }\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate - Full 6-Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario_id\": \"full-gcp-pipeline-001\",\n  \"name\": \"Full GCP Data Pipeline\",\n  \"description\": \"End-to-end pipeline using all 6 GCP services\",\n  \"steps\": [\n    {\n      \"step_id\": \"network-ingress\",\n      \"service_type\": \"NETWORKING\",\n      \"event_type\": \"LOAD_BALANCER_REQUEST\",\n      \"log_count\": 100,\n      \"depends_on\": [],\n      \"error_rate\": 0.03,\n      \"delay_from_previous_ms\": 0\n    },\n    {\n      \"step_id\": \"pubsub-ingest\",\n      \"service_type\": \"PUBSUB\",\n      \"event_type\": \"MESSAGE_PUBLISH\",\n      \"log_count\": 300,\n      \"depends_on\": [\"network-ingress\"],\n      \"correlation_keys\": {\"request_id\": \"generated\"},\n      \"error_rate\": 0.02,\n      \"delay_from_previous_ms\": 50\n    },\n    {\n      \"step_id\": \"function-process\",\n      \"service_type\": \"CLOUD_FUNCTIONS\",\n      \"event_type\": \"FUNCTION_INVOKE\",\n      \"log_count\": 300,\n      \"depends_on\": [\"pubsub-ingest\"],\n      \"correlation_keys\": {\"request_id\": \"inherited\"},\n      \"error_rate\": 0.05,\n      \"delay_from_previous_ms\": 100\n    },\n    {\n      \"step_id\": \"gcs-raw-store\",\n      \"service_type\": \"CLOUD_STORAGE\",\n      \"event_type\": \"OBJECT_CREATE\",\n      \"log_count\": 100,\n      \"depends_on\": [\"function-process\"],\n      \"error_rate\": 0.01,\n      \"delay_from_previous_ms\": 200\n    },\n    {\n      \"step_id\": \"dataproc-transform\",\n      \"service_type\": \"DATAPROC\",\n      \"event_type\": \"JOB_SUBMIT\",\n      \"log_count\": 50,\n      \"depends_on\": [\"gcs-raw-store\"],\n      \"error_rate\": 0.05,\n      \"delay_from_previous_ms\": 2000\n    },\n    {\n      \"step_id\": \"bq-load\",\n      \"service_type\": \"BIGQUERY\",\n      \"event_type\": \"LOADJOB\",\n      \"log_count\": 100,\n      \"depends_on\": [\"dataproc-transform\"],\n      \"error_rate\": 0.01,\n      \"delay_from_previous_ms\": 5000\n    }\n  ],\n  \"global_settings\": {\n    \"project_id\": \"full-pipeline-prod\",\n    \"region\": \"us-central1\"\n  },\n  \"time_range_minutes\": 180,\n  \"timestamp_pattern\": \"STEADY_STREAM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Plan and Generate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"E-commerce platform: users browse products, add to cart, checkout. PubSub handles order events, Cloud Functions validates payments, BigQuery stores transactions, and Cloud Storage archives receipts.\",\n  \"targetLogCount\": 5000,\n  \"durationMinutes\": 90,\n  \"enabledServices\": [\"PUBSUB\", \"CLOUDFUNCTIONS\", \"BIGQUERY\", \"CLOUDSTORAGE\"],\n  \"errorRate\": 0.03,\n  \"warningRate\": 0.07,\n  \"timestampPattern\": \"BURSTLOAD\",\n  \"llmProvider\": \"openai\",\n  \"llmModel\": \"gpt-4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/scenarios/plan-and-generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scenarios",
+                "plan-and-generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conversion",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{RUST_URL}}/health",
+              "host": [
+                "{{RUST_URL}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Json to CSV",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "arraypath",
+                  "value": "logs",
+                  "type": "text"
+                },
+                {
+                  "key": "returnfile",
+                  "value": "false",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{RUST_URL}}/convert/json-to-csv",
+              "host": [
+                "{{RUST_URL}}"
+              ],
+              "path": [
+                "convert",
+                "json-to-csv"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Json to Parquet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "arraypath",
+                  "value": "logs",
+                  "type": "text"
+                },
+                {
+                  "key": "returnfile",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "compression",
+                  "value": "SNAPPY",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{RUST_URL}}/convert/json-to-parquet",
+              "host": [
+                "{{RUST_URL}}"
+              ],
+              "path": [
+                "convert",
+                "json-to-parquet"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Stress & Edge Cases",
+      "item": [
+        {
+          "name": "BigQuery — Max Logs (10000)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"BIGQUERY\",\n  \"total_logs\": 100000,\n  \"error_rate\": 0.05,\n  \"warning_rate\": 0.10,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 1440\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BigQuery — Reproducible (same seed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"BIGQUERY\",\n  \"total_logs\": 50,\n  \"error_rate\": 0.05,\n  \"timestamp_pattern\": \"STEADY_STREAM\",\n  \"time_range_minutes\": 60,\n  \"seed\": 12345,\n  \"output_filename\": \"bq_seed_12345_run1.json\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "All Timestamp Patterns — Random",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"service_type\": \"CLOUD_STORAGE\",\n  \"total_logs\": 50,\n  \"timestamp_pattern\": \"RANDOM\",\n  \"time_range_minutes\": 60\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/logs/generate",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "logs",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "RUST_URL",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "output_file",
+      "value": ""
+    }
+  ]
+}

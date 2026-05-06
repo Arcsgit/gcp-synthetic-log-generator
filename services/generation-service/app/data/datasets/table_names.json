@@ -1,0 +1,65 @@
+{
+  "events": [
+    "events",
+    "clicks",
+    "impressions",
+    "pageviews",
+    "sessions",
+    "user_events",
+    "app_events",
+    "web_events",
+    "interactions",
+    "activities"
+  ],
+  "users": [
+    "users",
+    "customers",
+    "accounts",
+    "profiles",
+    "user_profiles",
+    "customer_profiles",
+    "user_segments",
+    "audience",
+    "contacts"
+  ],
+  "products": [
+    "products",
+    "items",
+    "catalog",
+    "inventory",
+    "skus",
+    "product_catalog",
+    "merchandise",
+    "offerings"
+  ],
+  "transactions": [
+    "orders",
+    "purchases",
+    "transactions",
+    "payments",
+    "order_items",
+    "transaction_details",
+    "payment_transactions",
+    "sales"
+  ],
+  "facts": [
+    "fact_sales",
+    "fact_orders",
+    "fact_revenue",
+    "fact_inventory",
+    "fact_customer_activity",
+    "fact_product_performance",
+    "fact_marketing_spend",
+    "fact_web_traffic"
+  ],
+  "dimensions": [
+    "dim_date",
+    "dim_customer",
+    "dim_product",
+    "dim_geography",
+    "dim_time",
+    "dim_channel",
+    "dim_campaign",
+    "dim_category"
+  ]
+}

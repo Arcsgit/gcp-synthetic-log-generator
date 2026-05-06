@@ -1,0 +1,28 @@
+google-cloud-sdk gcloud/425.0.0 command/gcloud.bigquery.query invocation-id/abc123 environment/None
+google-cloud-sdk gcloud/426.0.0 command/gcloud.bigquery.jobs.describe environment/devshell
+google-cloud-sdk gcloud/427.0.0 command/gcloud.dataproc.jobs.submit.spark environment/None
+google-cloud-sdk gcloud/428.0.0 command/gcloud.compute.instances.list
+google-cloud-sdk gcloud/429.0.0 command/gcloud.storage.cp
+google-cloud-bigquery/2.12.0 google-auth/2.16.0 google-api-core/2.15.0 grpc/1.60.0 gax/2.5.0 gapic/3.12.0 gl-python/3.11.7
+google-cloud-bigquery/2.13.0 google-auth/2.17.0 google-api-core/2.16.0 gl-python/3.10.13
+google-cloud-dataproc/5.4.0 gl-python/3.11.7 grpc/1.60.0
+google-cloud-storage/2.14.0 gl-python/3.11.7
+google-cloud-pubsub/2.18.0 gl-python/3.10.13
+google-cloud-functions/1.13.0 gl-python/3.11.7
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15
+Terraform/1.6.6 (+https://www.terraform.io) Terraform-Plugin-SDK/2.30.0
+Terraform/1.7.0 (+https://www.terraform.io) Terraform-Plugin-SDK/2.31.0
+Google-Cloud-Functions/2.8 (GPN:Google Cloud Functions)
+Google-Cloud-Run/1.0
+Google-Cloud-Scheduler/1.0
+Apache-Airflow/2.8.0
+dbt/1.7.0
+Fivetran/2.0
+Stitch/3.0
+google-api-python-client/2.111.0
+google-auth-httplib2/0.2.0
+requests/2.31.0 Python/3.11.7
+curl/8.4.0

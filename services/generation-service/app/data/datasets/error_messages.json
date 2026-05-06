@@ -1,0 +1,100 @@
+{
+  "bigquery": {
+    "notFound": [
+      "Not found: Dataset {project}:{dataset} was not found",
+      "Not found: Table {project}:{dataset}.{table} was not found",
+      "Not found: Job {project}:{job_id} not found"
+    ],
+    "accessDenied": [
+      "Access Denied: BigQuery BigQuery: Permission bigquery.tables.get denied on table {project}:{dataset}.{table}",
+      "Access Denied: BigQuery BigQuery: User does not have bigquery.jobs.create permission in project {project}",
+      "Access Denied: BigQuery BigQuery: Permission bigquery.datasets.get denied on dataset {project}:{dataset}"
+    ],
+    "invalid": [
+      "Syntax error: Expected end of input but got identifier at [1:42]",
+      "Invalid table name: Table name cannot be empty",
+      "Unrecognized name: {column_name} at [1:7]",
+      "Table name \"{table}\" missing dataset while no default dataset is set in the request"
+    ],
+    "rateLimitExceeded": [
+      "Exceeded rate limits: too many api requests per user per method for this user_method. Try again in 30 seconds",
+      "Quota exceeded: Your project exceeded quota for concurrent queries"
+    ],
+    "quotaExceeded": [
+      "Quota exceeded: Your project exceeded quota for query bytes processed",
+      "Quota exceeded: Your project exceeded quota for tables created per day"
+    ],
+    "timeout": [
+      "Query exceeded resource limits. 1000000000 bytes processed",
+      "Query execution took longer than the maximum allowed time"
+    ],
+    "resourcesExceeded": [
+      "Resources exceeded during query execution: Not enough resources for query planning - too many subqueries or query is too complex",
+      "Query exceeded resource limits. Resources exceeded: shuffle"
+    ]
+  },
+  "dataproc": {
+    "clusterNotFound": [
+      "Cluster {cluster_name} not found in region {region}",
+      "The cluster '{cluster_name}' does not exist"
+    ],
+    "jobFailed": [
+      "Job failed with error: Application application_123456_0001 failed 2 times due to AM Container for appattempt_123456_0001_000002 exited with exitCode: -103",
+      "Job failed: Container killed on request. Exit code is 143",
+      "Spark job failed: org.apache.spark.SparkException: Job aborted due to stage failure"
+    ],
+    "quotaExceeded": [
+      "Quota 'CPUS' exceeded. Limit: 100.0 in region {region}",
+      "Insufficient resources: Not enough memory available"
+    ],
+    "invalidConfig": [
+      "Invalid worker machine type: {machine_type}",
+      "Master instance type {machine_type} is not supported"
+    ]
+  },
+  "pubsub": {
+    "notFound": [
+      "Topic not found: projects/{project}/topics/{topic}",
+      "Subscription not found: projects/{project}/subscriptions/{subscription}"
+    ],
+    "permissionDenied": [
+      "User not authorized to perform this action",
+      "Permission denied on resource projects/{project}/topics/{topic}"
+    ],
+    "quotaExceeded": [
+      "Quota exceeded for quota metric 'Publish requests' and limit 'Publish requests per minute' of service 'pubsub.googleapis.com'",
+      "Throughput quota exceeded"
+    ],
+    "alreadyExists": [
+      "Resource already exists in the project (resource={topic})",
+      "ALREADY_EXISTS: Subscription already exists: projects/{project}/subscriptions/{subscription}"
+    ]
+  },
+  "storage": {
+    "notFound": [
+      "The specified bucket does not exist: {bucket}",
+      "No such object: {bucket}/{object}"
+    ],
+    "accessDenied": [
+      "Access denied to bucket {bucket}",
+      "Caller does not have storage.objects.get access to the Google Cloud Storage object"
+    ],
+    "quotaExceeded": [
+      "The rate limit has been exceeded. Please retry this request later"
+    ]
+  },
+  "functions": {
+    "timeout": [
+      "Function execution took too long (timeout: 60s)",
+      "Execution time limit exceeded"
+    ],
+    "crash": [
+      "Function crashed: process exited before completing request",
+      "Function terminated abnormally"
+    ],
+    "coldStart": [
+      "Function cold start detected",
+      "Instance startup latency: 2.5s"
+    ]
+  }
+}
